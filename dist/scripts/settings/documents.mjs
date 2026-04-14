@@ -12,13 +12,25 @@ export const Documents = [
         href: "/protocol",
         items: [
             {
-                title: "FHEVM Privacy",
-                href: "/fhevm",
+                title: "Smart Contracts",
+                href: "/smart-contracts",
+            },
+            {
+                title: "Lending Pools",
+                href: "/lending-pools",
+            },
+            {
+                title: "Credit Scoring",
+                href: "/credit-scoring",
+            },
+            {
+                title: "BNPL Loans",
+                href: "/bnpl-loans",
             },
         ],
     },
     {
-        title: "Polaris Core",
+        title: "Irion Core",
         href: "/core",
         items: [
             {

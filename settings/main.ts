@@ -6,14 +6,14 @@ export const gtmconnected = true
 
 export const sitename = "Irion Pay Docs"
 export const description =
-  "Technical documentation for the Irion Pay yield and credit protocol."
+  "Technical documentation for the Irion Pay BNPL protocol on Algorand."
 export const keywords = [
-  "Initia",
+  "Algorand",
   "Irion Pay",
   "DeFi",
-  "Yield Vaults",
-  "Smart Contracts",
+  "Lending Pools",
   "BNPL",
+  "Credit Scoring",
 ]
 export const urlimage = "/images/og-image.png"
 export const imagealt = "Irion Pay Documentation"

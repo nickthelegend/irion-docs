@@ -3,9 +3,9 @@
     "slug": "/apps/checkout-app",
     "title": "Irion Checkout App",
     "description": "A drop-in checkout component for decentralized payments.",
-    "content": "## Overview\n\nThe Irion Checkout App is a lightweight, embeddable interface for handling specific payment transactions.\n\n### Key Features\n\n* **Embeddable Modal**: Easily add Irion Pay to any website with just a few lines of code.\n* **Merchant-Aware UI**: Automatically adjusts the interface based on the active merchant.\n* **Transaction Proofs**: Confirms payment with on-chain proofs and off-chain database updates.\n* **Support for FHE Payments**: Encrypted transaction data for confidential payments.\n\n### Technical Details\n\n* **Protocol Integration**: Calls `MerchantRouter.sol` and `PrivateSwapBNB/USDC/USDT/WETH.sol`.\n* **Database Tracking**: Updates the `transactions` collection in MongoDB.\n* **API Support**: Uses `/api/pay` and `/api/proof` for transaction management.\n\n### Example Integration\n\nMerchants can use the checkout app by redirecting users to the checkout URL with the appropriate query parameters:\n`https://checkout.Irion.network?merchantId={ID}&amount={AMOUNT}&currency={CURRENCY}`\n",
+    "content": "## Overview\n\nThe Irion Checkout App is a lightweight, embeddable interface for handling specific payment transactions.\n\n### Key Features\n\n* **Embeddable Modal**: Easily add Irion Pay to any website with just a few lines of code.\n* **Merchant-Aware UI**: Automatically adjusts the interface based on the active merchant.\n* **Transaction Proofs**: Confirms payment with on-chain proofs and off-chain database updates.\n* **Support for FHE Payments**: Encrypted transaction data for confidential payments.\n\n### Technical Details\n\n* **Protocol Integration**: Calls `MerchantRouter.sol` and `PrivateSwapBNB/USDC/USDT/WETH.sol`.\n* **Database Tracking**: Updates the `transactions` collection in MongoDB.\n* **API Support**: Uses `/api/pay` and `/api/proof` for transaction management.\n\n### Example Integration\n\nMerchants can use the checkout app by redirecting users to the checkout URL with the appropriate query parameters:\r\n`https://checkout.Irion.network?merchantId={ID}&amount={AMOUNT}&currency={CURRENCY}`\n",
     "_searchMeta": {
-      "cleanContent": "overview the Irion checkout app is a lightweight embeddable interface for handling specific payment transactions key features embeddable modal: easily add Irion pay to any website with just a few lines of code merchant-aware ui: automatically adjusts the interface based on the active merchant transaction proofs: confirms payment with on-chain proofs and off-chain database updates support for fhe payments: encrypted transaction data for confidential payments technical details protocol integration: calls merchantrouter sol and privateswapbnb usdc usdt weth sol database tracking: updates the transactions collection in mongodb api support: uses api pay and api proof for transaction management example integration merchants can use the checkout app by redirecting users to the checkout url with the appropriate query parameters: https: checkout Irion network merchantid id amount amount currency currency",
+      "cleanContent": "overview the irion checkout app is a lightweight embeddable interface for handling specific payment transactions key features embeddable modal: easily add irion pay to any website with just a few lines of code merchant-aware ui: automatically adjusts the interface based on the active merchant transaction proofs: confirms payment with on-chain proofs and off-chain database updates support for fhe payments: encrypted transaction data for confidential payments technical details protocol integration: calls merchantrouter sol and privateswapbnb usdc usdt weth sol database tracking: updates the transactions collection in mongodb api support: uses api pay and api proof for transaction management example integration merchants can use the checkout app by redirecting users to the checkout url with the appropriate query parameters: https: checkout irion network merchantid id amount amount currency currency",
       "headings": [
         "Overview"
       ],
@@ -31,9 +31,9 @@
     "slug": "/apps/merchant-app",
     "title": "Irion Merchant App",
     "description": "A dashboard for merchants to accept crypto payments and manage their business.",
-    "content": "## Overview\n\nThe Irion Merchant App provides an interface for businesses to integrate Irion Pay and monitor their financial operations.\n\n### Key Features\n\n* **Merchant Dashboard**: Real-time sales data, transaction history, and pending payouts.\n* **Payment Link Generation**: Create shareable payment links for specific products or orders.\n* **Settlement Management**: Automated settlement of crypto payments into preferred stablecoins.\n* **Product Management**: Tools for adding, editing, and categorizing products for the shopper experience.\n\n### Technical Integration\n\n* **Frontend**: Next.js 15 (React 19)\n* **Styling**: Tailwind CSS\n* **Smart Contracts**: `MerchantRouter.sol`\n* **Database**: MongoDB (merchants collection)\n\n### Getting Started as a Merchant\n\n1. **Register**: Create a merchant account via the app.\n2. **API Key**: Generate an API key for protocol integration.\n3. **Integration**: Add the Irion Pay button or use the redirect URL.\n4. **Accept Payments**: Start receiving crypto directly into your wallet or preferred settlement asset.\n",
+    "content": "## Overview\n\nThe Irion Merchant App provides an interface for businesses to integrate Irion Pay and monitor their financial operations.\n\n### Key Features\n\n* **Merchant Dashboard**: Real-time sales data, transaction history, and pending payouts.\n* **Payment Link Generation**: Create shareable payment links for specific products or orders.\n* **Settlement Management**: Automated settlement of crypto payments into preferred stablecoins.\n* **Product Management**: Tools for adding, editing, and categorizing products for the shopper experience.\n\n### Merchant Settlement Logic\n\nIrion uses a sophisticated settlement layer to bridge crypto payments and business account needs:\n\n1. **Payment Collection**: The `MerchantRouter.sol` handles incoming customer payments.\n2. **AMM Integration**: If the payment asset (e.g., WETH) differs from the merchant's target settlement asset (e.g., USDC), Irion automatically swaps it via the internal AMM pools.\n3. **Credit Offsetting**: If the merchant has an active credit line for business expenses, a portion of every sale can be automatically routed to repay the debt, interest-free.\n\n### Merchant Technical Detail\n\n| Feature | Description |\r\n| :--- | :--- |\r\n| **Merchant Score** | Calculated based on transaction volume, history, and dispute resolution via `ScoreManager.sol`. |\r\n| **Credit Limit** | Merchants can borrow up to their \"Earned Limit,\" which grows as their business scales within the protocol. |\r\n| **Withdrawal Delay** | To prevent fraud, some withdrawals may have a security delay of up to 12 hours depending on the risk score. |\n\n### Deployment (Sepolia)\n\n* **MerchantRouter**: `0xCa924A3bC86b2EaBDc01a3617CA89c3CD383B19B` [Explorer](https://sepolia.etherscan.io/address/0xCa924A3bC86b2EaBDc01a3617CA89c3CD383B19B)\n\n***\n\n### Getting Started as a Merchant\n\n1. **Register**: Create a merchant account via the app.\n2. **API Key**: Generate an API key for protocol integration.\n3. **Integration**: Add the Irion Pay button or use the redirect URL.\n4. **Accept Payments**: Start receiving crypto directly into your wallet or preferred settlement asset.\n",
     "_searchMeta": {
-      "cleanContent": "overview the Irion merchant app provides an interface for businesses to integrate Irion pay and monitor their financial operations key features merchant dashboard: real-time sales data transaction history and pending payouts payment link generation: create shareable payment links for specific products or orders settlement management: automated settlement of crypto payments into preferred stablecoins product management: tools for adding editing and categorizing products for the shopper experience technical integration frontend: next js 15 react 19 styling: tailwind css smart contracts: merchantrouter sol database: mongodb merchants collection getting started as a merchant register: create a merchant account via the app api key: generate an api key for protocol integration integration: add the Irion pay button or use the redirect url accept payments: start receiving crypto directly into your wallet or preferred settlement asset",
+      "cleanContent": "overview the irion merchant app provides an interface for businesses to integrate irion pay and monitor their financial operations key features merchant dashboard: real-time sales data transaction history and pending payouts payment link generation: create shareable payment links for specific products or orders settlement management: automated settlement of crypto payments into preferred stablecoins product management: tools for adding editing and categorizing products for the shopper experience merchant settlement logic irion uses a sophisticated settlement layer to bridge crypto payments and business account needs: payment collection: the merchantrouter sol handles incoming customer payments amm integration: if the payment asset e g weth differs from the merchant s target settlement asset e g usdc irion automatically swaps it via the internal amm pools credit offsetting: if the merchant has an active credit line for business expenses a portion of every sale can be automatically routed to repay the debt interest-free merchant technical detail feature description :--- :--- merchant score calculated based on transaction volume history and dispute resolution via scoremanager sol credit limit merchants can borrow up to their earned limit which grows as their business scales within the protocol withdrawal delay to prevent fraud some withdrawals may have a security delay of up to 12 hours depending on the risk score deployment sepolia merchantrouter: 0xca924a3bc86b2eabdc01a3617ca89c3cd383b19b explorer getting started as a merchant register: create a merchant account via the app api key: generate an api key for protocol integration integration: add the irion pay button or use the redirect url accept payments: start receiving crypto directly into your wallet or preferred settlement asset",
       "headings": [
         "Overview"
       ],
@@ -43,15 +43,20 @@
         "Payment Link Generation",
         "Settlement Management",
         "Product Management",
-        "Frontend",
-        "Styling",
-        "Smart Contracts",
-        "Database",
-        "Register",
-        "API Key",
-        "Integration",
-        "Accept Payments",
-        "MerchantRouter.sol"
+        "Payment Collection",
+        "AMM Integration",
+        "Credit Offsetting",
+        "Merchant Score",
+        "Credit Limit",
+        "Withdrawal Delay",
+        "MerchantRouter",
+        "### Getting Started as a Merchant\n\n1.",
+        ": Create a merchant account via the app.\n2.",
+        ": Generate an API key for protocol integration.\n3.",
+        ": Add the Irion Pay button or use the redirect URL.\n4.",
+        "MerchantRouter.sol",
+        "ScoreManager.sol",
+        "0xCa924A3bC86b2EaBDc01a3617CA89c3CD383B19B"
       ]
     }
   },
@@ -61,7 +66,7 @@
     "description": "A consumer-facing interface for discovering and buying products with Irion Pay.",
     "content": "## Overview\n\nThe Irion Shopping App provides a seamless e-commerce experience for shoppers using-blockchain technology.\n\n### Key Features\n\n* **Product Discovery**: Browse cross-merchant products and categories.\n* **Unified Checkout**: A single checkout flow for multiple items across the network.\n* **Loyalty & Rewards**: Integrated reward points for active shoppers.\n* **Support for All Irion Assets**: Pay with stablecoins, WETH, or BNB.\n\n### User Experience\n\n* **Non-Custodial**: Shoppers keep control of their assets throughout the discovery and purchase process.\n* **Efficient**: Sub-second product filtering and fast checkout with minimal blockchain friction.\n* **Multichain**: Support for assets across several networks (where supported).\n\n### Technical Integration\n\n* **Frontend**: Next.js (App Router)\n* **State Management**: React Query\n* **Data Source**: MongoDB (products, categories, transactions)\n",
     "_searchMeta": {
-      "cleanContent": "overview the Irion shopping app provides a seamless e-commerce experience for shoppers using-blockchain technology key features product discovery: browse cross-merchant products and categories unified checkout: a single checkout flow for multiple items across the network loyalty rewards: integrated reward points for active shoppers support for all Irion assets: pay with stablecoins weth or bnb user experience non-custodial: shoppers keep control of their assets throughout the discovery and purchase process efficient: sub-second product filtering and fast checkout with minimal blockchain friction multichain: support for assets across several networks where supported technical integration frontend: next js app router state management: react query data source: mongodb products categories transactions",
+      "cleanContent": "overview the irion shopping app provides a seamless e-commerce experience for shoppers using-blockchain technology key features product discovery: browse cross-merchant products and categories unified checkout: a single checkout flow for multiple items across the network loyalty rewards: integrated reward points for active shoppers support for all irion assets: pay with stablecoins weth or bnb user experience non-custodial: shoppers keep control of their assets throughout the discovery and purchase process efficient: sub-second product filtering and fast checkout with minimal blockchain friction multichain: support for assets across several networks where supported technical integration frontend: next js app router state management: react query data source: mongodb products categories transactions",
       "headings": [
         "Overview"
       ],
@@ -83,28 +88,41 @@
   {
     "slug": "/architecture",
     "title": "Protocol Architecture",
-    "description": "Comprehensive overview of the Irion Pay system.",
-    "content": "## Full Stack Overview\n\nIrion Pay is built with a modular architecture that integrates blockchain privacy, efficient data management, and user-friendly frontends.\n\n```mermaid\ngraph TD\n    User([User]) <--> Frontend[Next.js 15 Frontend]\n    Frontend <--> APILayer[Next.js API Routes]\n    APILayer <--> MongoDB[(MongoDB Atlas)]\n    APILayer <--> Blockchain[Blockchain Layer]\n    Blockchain <--> FHEVM[FHEVM Privacy Layer]\n    Blockchain <--> SmartContracts[Lending & AMM Contracts]\n```\n\n### Components\n\n1. **Frontend Layer**: Next.js 15 (React 19) applications for shoppers, merchants, and the core protocol.\n2. **API Layer**: Serverless functions handling data orchestration and proof verification.\n3. **Database Layer**: MongoDB Atlas for tracking user positions, protocol stats, and merchant configurations.\n4. **Blockchain Layer**: Ethereum-compatible network (Sepolia/Local) hosting the core protocol.\n5. **Privacy Layer**: Zama's FHEVM for encrypted lending and borrowing operations.\n\n### Data Flow\n\n#### AMM Swap Flow\n\n1. **Frontend**: User enters amount, calls `getAmountOut()`.\n2. **Blockchain**: User approves tokens and executes `swap()`.\n3. **UI**: Updates with new balances after transaction confirmation.\n\n#### Lending Pool Flow\n\n1. **Frontend**: User deposits collateral.\n2. **Smart Contract**: Transfers assets and mints LP tokens.\n3. **API Route**: Updates MongoDB with the new user position.\n",
+    "description": "Comprehensive overview of the Irion Pay system on Algorand.",
+    "content": "## Full Stack Overview\n\nIrion Pay utilizes a decentralized, monorepo architecture that combines high-performance blockchain logic with modern web technologies to provide a consumer-grade BNPL experience.\n\n### Technical Stack\n\n| Layer | Technology |\n| :--- | :--- |\n| **Blockchain** | Algorand (AVM) |\n| **Smart Contracts** | Python / PuyaTS |\n| **Frontend** | Next.js 15, Tailwind CSS, Shadcn UI |\n| **Backend/API** | Next.js API Routes (Serverless) |\n| **Database** | MongoDB Atlas |\n| **SDK/Interactions** | AlgoKit Utils, Algosdk |\n\n### System Diagram\n\n```mermaid\ngraph TD\n    User([User]) <--> CoreApp[Irion Core Dashboard]\n    Shopper([Shopper]) <--> ShoppingApp[E-commerce Store]\n    Merchant([Merchant]) <--> MerchantApp[Merchant Portal]\n    \n    ShoppingApp <--> APILayer[Next.js API Layer]\n    MerchantApp <--> APILayer\n    CoreApp <--> APILayer\n    \n    APILayer <--> MongoDB[(MongoDB Atlas)]\n    APILayer <--> Algorand[Algorand Testnet/LocalNet]\n    \n    subgraph Smart Contracts\n        Algorand <--> CreditScore[CreditScore Contract]\n        Algorand <--> LendingPool[LendingPool Contract]\n        Algorand <--> BNPL[BNPLCredit Contract]\n        Algorand <--> Escrow[MerchantEscrow Contract]\n    end\n```\n\n### Core Architecture Components\n\n#### 1. Smart Contracts (The Engine)\n\nThe Algorand Virtual Machine (AVM) hosts the core logic. Transactions are processed in seconds with minimal fees, enabling the real-time checkout experience essential for BNPL.\n\n#### 2. Next.js API Layer (The Orchestrator)\n\nThe API layer acts as a bridge between the blockchain and the user-facing apps. It manages:\n\n* **Transaction Preparation**: Building complex atomic groups for checkouts and repayments.\n* **Data Indexing**: Syncing on-chain state to MongoDB for fast, searchable access.\n* **Merchant Verification**: Authenticating cross-site checkout requests via CORS-enabled routes.\n\n#### 3. MongoDB Layer (The Memory)\n\nWhile the blockchain is the source of truth for assets and debt, MongoDB stores auxiliary data like:\n\n* Merchant profiles and product catalogs.\n* High-frequency transaction history for the dashboard.\n* Active user sessions and interaction logs.\n\n***\n\n## Data Flows\n\n### The BNPL Checkout Flow\n\n1. **Shopper**: Selects \"Pay with Irion\" on the Shopping App.\n2. **API**: Checks the shopper's `CreditScore` and available limit on-chain.\n3. **Escrow**: If approved, funds are moved from the `LendingPool` to `MerchantEscrow`.\n4. **Settlement**: The Merchant receives USDC immediately, and a Loan entry is created for the Shopper.\n\n### The Repayment Flow\n\n1. **User**: Initiates repayment via Irion Core.\n2. **Contract**: `BNPLCredit` calculates the principal + interest due.\n3. **Distribution**: Funds are transferred back to the `LendingPool` and the loan is closed.\n4. **Credit Boost**: `CreditScore` is updated automatically upon successful closure.\n",
     "_searchMeta": {
-      "cleanContent": "full stack overview Irion pay is built with a modular architecture that integrates blockchain privacy efficient data management and user-friendly frontends components frontend layer: next js 15 react 19 applications for shoppers merchants and the core protocol api layer: serverless functions handling data orchestration and proof verification database layer: mongodb atlas for tracking user positions protocol stats and merchant configurations blockchain layer: ethereum-compatible network sepolia local hosting the core protocol privacy layer: zama s fhevm for encrypted lending and borrowing operations data flow amm swap flow frontend: user enters amount calls getamountout blockchain: user approves tokens and executes swap ui: updates with new balances after transaction confirmation lending pool flow frontend: user deposits collateral smart contract: transfers assets and mints lp tokens api route: updates mongodb with the new user position",
+      "cleanContent": "full stack overview irion pay utilizes a decentralized monorepo architecture that combines high-performance blockchain logic with modern web technologies to provide a consumer-grade bnpl experience technical stack layer technology:--- :---blockchain algorand avm smart contracts python puyatsfrontend next js 15 tailwind css shadcn uibackend api next js api routes serverless database mongodb atlassdk interactions algokit utils algosdk system diagram core architecture components smart contracts the engine the algorand virtual machine avm hosts the core logic transactions are processed in seconds with minimal fees enabling the real-time checkout experience essential for bnpl next js api layer the orchestrator the api layer acts as a bridge between the blockchain and the user-facing apps it manages: transaction preparation: building complex atomic groups for checkouts and repayments data indexing: syncing on-chain state to mongodb for fast searchable access merchant verification: authenticating cross-site checkout requests via cors-enabled routes mongodb layer the memory while the blockchain is the source of truth for assets and debt mongodb stores auxiliary data like: merchant profiles and product catalogs high-frequency transaction history for the dashboard active user sessions and interaction logs data flows the bnpl checkout flow shopper: selects pay with irion on the shopping app api: checks the shopper s creditscore and available limit on-chain escrow: if approved funds are moved from the lendingpool to merchantescrow settlement: the merchant receives usdc immediately and a loan entry is created for the shopper the repayment flow user: initiates repayment via irion core contract: bnplcredit calculates the principal interest due distribution: funds are transferred back to the lendingpool and the loan is closed credit boost: creditscore is updated automatically upon successful closure",
       "headings": [
-        "Full Stack Overview"
+        "Full Stack Overview",
+        "Data Flows"
       ],
       "keywords": [
         "Full Stack Overview",
-        "Frontend Layer",
-        "API Layer",
-        "Database Layer",
-        "Blockchain Layer",
-        "Privacy Layer",
-        "Frontend",
+        "Data Flows",
         "Blockchain",
-        "UI",
-        "Smart Contract",
-        "API Route",
-        "mermaid\ngraph TD\n    User([User]) <--> Frontend[Next.js 15 Frontend]\n    Frontend <--> APILayer[Next.js API Routes]\n    APILayer <--> MongoDB[(MongoDB Atlas)]\n    APILayer <--> Blockchain[Blockchain Layer]\n    Blockchain <--> FHEVM[FHEVM Privacy Layer]\n    Blockchain <--> SmartContracts[Lending & AMM Contracts]",
-        "### Components\n\n1. **Frontend Layer**: Next.js 15 (React 19) applications for shoppers, merchants, and the core protocol.\n2. **API Layer**: Serverless functions handling data orchestration and proof verification.\n3. **Database Layer**: MongoDB Atlas for tracking user positions, protocol stats, and merchant configurations.\n4. **Blockchain Layer**: Ethereum-compatible network (Sepolia/Local) hosting the core protocol.\n5. **Privacy Layer**: Zama's FHEVM for encrypted lending and borrowing operations.\n\n### Data Flow\n\n#### AMM Swap Flow\n\n1. **Frontend**: User enters amount, calls",
-        ".\n2. **Blockchain**: User approves tokens and executes"
+        "Smart Contracts",
+        "Frontend",
+        "Backend/API",
+        "Database",
+        "SDK/Interactions",
+        "Transaction Preparation",
+        "Data Indexing",
+        "Merchant Verification",
+        "## Data Flows\n\n### The BNPL Checkout Flow\n\n1.",
+        ": Selects \"Pay with Irion\" on the Shopping App.\n2.",
+        ": Checks the shopper's `CreditScore` and available limit on-chain.\n3.",
+        ": If approved, funds are moved from the `LendingPool` to `MerchantEscrow`.\n4.",
+        ": The Merchant receives USDC immediately, and a Loan entry is created for the Shopper.\n\n### The Repayment Flow\n\n1.",
+        ": Initiates repayment via Irion Core.\n2.",
+        ": `BNPLCredit` calculates the principal + interest due.\n3.",
+        ": Funds are transferred back to the `LendingPool` and the loan is closed.\n4.",
+        "mermaid\ngraph TD\n    User([User]) <--> CoreApp[Irion Core Dashboard]\n    Shopper([Shopper]) <--> ShoppingApp[E-commerce Store]\n    Merchant([Merchant]) <--> MerchantApp[Merchant Portal]\n    \n    ShoppingApp <--> APILayer[Next.js API Layer]\n    MerchantApp <--> APILayer\n    CoreApp <--> APILayer\n    \n    APILayer <--> MongoDB[(MongoDB Atlas)]\n    APILayer <--> Algorand[Algorand Testnet/LocalNet]\n    \n    subgraph Smart Contracts\n        Algorand <--> CreditScore[CreditScore Contract]\n        Algorand <--> LendingPool[LendingPool Contract]\n        Algorand <--> BNPL[BNPLCredit Contract]\n        Algorand <--> Escrow[MerchantEscrow Contract]\n    end",
+        "### Core Architecture Components\n\n#### 1. Smart Contracts (The Engine)\n\nThe Algorand Virtual Machine (AVM) hosts the core logic. Transactions are processed in seconds with minimal fees, enabling the real-time checkout experience essential for BNPL.\n\n#### 2. Next.js API Layer (The Orchestrator)\n\nThe API layer acts as a bridge between the blockchain and the user-facing apps. It manages:\n\n* **Transaction Preparation**: Building complex atomic groups for checkouts and repayments.\n* **Data Indexing**: Syncing on-chain state to MongoDB for fast, searchable access.\n* **Merchant Verification**: Authenticating cross-site checkout requests via CORS-enabled routes.\n\n#### 3. MongoDB Layer (The Memory)\n\nWhile the blockchain is the source of truth for assets and debt, MongoDB stores auxiliary data like:\n\n* Merchant profiles and product catalogs.\n* High-frequency transaction history for the dashboard.\n* Active user sessions and interaction logs.\n\n***\n\n## Data Flows\n\n### The BNPL Checkout Flow\n\n1. **Shopper**: Selects \"Pay with Irion\" on the Shopping App.\n2. **API**: Checks the shopper's",
+        "and available limit on-chain.\n3. **Escrow**: If approved, funds are moved from the",
+        "to",
+        ".\n4. **Settlement**: The Merchant receives USDC immediately, and a Loan entry is created for the Shopper.\n\n### The Repayment Flow\n\n1. **User**: Initiates repayment via Irion Core.\n2. **Contract**:",
+        "calculates the principal + interest due.\n3. **Distribution**: Funds are transferred back to the",
+        "and the loan is closed.\n4. **Credit Boost**:"
       ]
     }
   },
@@ -114,7 +132,7 @@
     "description": "The backend orchestration and data management layer of Irion Pay.",
     "content": "## Overview\n\nIrion Core is the primary Next.js backend for the Obolus Network, renamed Irion Pay. It handles the core business logic, API orchestration, and database integration.\n\n### Core Features\n\n* **Protocol API**: A robust collection of RESTful APIs for interacting with the protocol and retrieving data.\n* **Convex Integration**: Real-time state synchronization for active lending positions.\n* **Supabase Integration**: Permanent data storage for user accounts, profiles, and historical data.\n* **MongoDB Integration**: Efficient document-based storage for merchants, products, and protocol stats.\n\n### Main API Routes\n\n* `/api/pools`: Retrieve a list of all active lending and AMM pools.\n* `/api/positions`: Get or update user supply and borrow positions.\n* `/api/global-stats`: Retrieve network-wide television, active pools, and average APYs.\n* `/api/limits`: Get user credit limits based on their protocol activity.\n* `/api/pay`: Process and track payments across merchants.\n\n### Database Schema\n\nIrion Core uses a distributed database architecture:\n\n* **MongoDB**: `pools`, `positions`, `globalStats`, `limits`, `deposits`, `transactions`, `merchants`.\n* **Supabase**: `deposits_v1`, `schema_payease`.\n\n### Key Service Libraries\n\n* `lib/mongodb.ts`: Database connection management and singleton pattern.\n* `lib/fhevm-client.ts`: Routine for FHE encryption and decryption.\n* `hooks/`: A collection of React hooks for seamless protocol interaction (`useAccount`, `useReadContract`, `useFhePrivateLendingReal`).\n",
     "_searchMeta": {
-      "cleanContent": "overview Irion core is the primary next js backend for the obolus network renamed Irion pay it handles the core business logic api orchestration and database integration core features protocol api: a robust collection of restful apis for interacting with the protocol and retrieving data convex integration: real-time state synchronization for active lending positions supabase integration: permanent data storage for user accounts profiles and historical data mongodb integration: efficient document-based storage for merchants products and protocol stats main api routes api pools: retrieve a list of all active lending and amm pools api positions: get or update user supply and borrow positions api global-stats: retrieve network-wide television active pools and average apys api limits: get user credit limits based on their protocol activity api pay: process and track payments across merchants database schema Irion core uses a distributed database architecture: mongodb: pools positions globalstats limits deposits transactions merchants supabase: depositsv1 schemapayease key service libraries lib mongodb ts: database connection management and singleton pattern lib fhevm-client ts: routine for fhe encryption and decryption hooks : a collection of react hooks for seamless protocol interaction useaccount usereadcontract usefheprivatelendingreal",
+      "cleanContent": "overview irion core is the primary next js backend for the obolus network renamed irion pay it handles the core business logic api orchestration and database integration core features protocol api: a robust collection of restful apis for interacting with the protocol and retrieving data convex integration: real-time state synchronization for active lending positions supabase integration: permanent data storage for user accounts profiles and historical data mongodb integration: efficient document-based storage for merchants products and protocol stats main api routes api pools: retrieve a list of all active lending and amm pools api positions: get or update user supply and borrow positions api global-stats: retrieve network-wide television active pools and average apys api limits: get user credit limits based on their protocol activity api pay: process and track payments across merchants database schema irion core uses a distributed database architecture: mongodb: pools positions globalstats limits deposits transactions merchants supabase: depositsv1 schemapayease key service libraries lib mongodb ts: database connection management and singleton pattern lib fhevm-client ts: routine for fhe encryption and decryption hooks : a collection of react hooks for seamless protocol interaction useaccount usereadcontract usefheprivatelendingreal",
       "headings": [
         "Overview"
       ],
@@ -150,129 +168,321 @@
     }
   },
   {
-    "slug": "/getting-started",
-    "title": "Getting Started",
-    "description": "How to start using Irion Pay.",
-    "content": "Welcome to Irion! This guide will help you get set up with our yield vaults and credit terminal on the Ethereum ecosystem.\n\n## Prerequisites\n\n* An Ethereum-compatible wallet (e.g., MetaMask).\n* Supported assets (USDC, ETH, etc.) for deposits on Sepolia/Mainnet.\n* Gas for transaction fees on the target chain.\n\n## Quick Start\n\n1. **Connect Wallet:** Navigate to [app.Irion.network](https://app.Irion.network) and connect your wallet.\n2. **Deposit Assets:** Select a vault and deposit your liquidity to start earning yield.\n3. **Unlock Credit:** Use your vTokens as collateral to borrow USDCx instantly via the Credit Terminal.\n\n***\n\nFor technical integration, see our [Developer Guide](/docs/developers).\n",
+    "slug": "/developers",
+    "title": "Developer Guide",
+    "description": "Technical integration guide for Irion Pay.",
+    "content": "## Overview\n\nDevelopers can integrate Irion into their own applications using our suite of smart contract clients and API services. This guide covers the common integration patterns for merchants and third-party developers.\n\n## Smart Contract Interaction\n\nIrion contracts follow the **ARC-56** standard for application specifications. You can generate typed clients in TypeScript or Python using the **AlgoKit CLI**.\n\n### 1. Generating a Client\n\n```bash\nalgokit generate client BNPLCredit.arc56.json --output src/contracts/BNPLCreditClient.ts\n```\n\n### 2. Basic Interaction (TypeScript)\n\n```typescript\nimport { BNPLCreditClient } from './contracts/BNPLCreditClient';\nimport { AlgorandClient } from '@algorandfoundation/algokit-utils';\n\nconst algorand = AlgorandClient.fromClients({ algod, indexer });\nconst client = new BNPLCreditClient({ \n  algorand, \n  defaultSender: \"SENDER_ADDRESS\" \n});\n\n// Example: Check borrow limit\nconst limit = await client.getBorrowLimit({ user: \"USER_ADDRESS\" });\nconsole.log(\"Credit Limit:\", limit.return.toString());\n```\n\n## Checkout API\n\nFor non-native integrations, you can use our **CORS-enabled API** to facilitate checkouts.\n\n### POST `/api/pay/initiate`\n\nInitiates a new BNPL checkout session.\n\n**Body:**\n\n```json\n{\n  \"merchant_id\": \"YOUR_MERCHANT_ID\",\n  \"amount\": 100000000,\n  \"currency\": \"USDC\",\n  \"redirect_url\": \"https://yourstore.com/success\"\n}\n```\n\n**Response:**\n\n```json\n{\n  \"checkout_id\": \"...\",\n  \"payment_url\": \"https://irion-core.vercel.app/pay/...\"\n}\n```\n\n## Protocol Constants (Testnet)\n\n* **USDC Asset ID**: `758823248`\n* **Minimum Credit Score**: 100\n* **Base Interest Rate**: 5%\n\n***\n\nFor more detailed API documentation, check our [OpenAPI Specification](/docs/api-reference) (coming soon).\n",
     "_searchMeta": {
-      "cleanContent": "welcome to Irion this guide will help you get set up with our yield vaults and credit terminal on the ethereum ecosystem prerequisites an ethereum-compatible wallet e g metamask supported assets usdc eth etc for deposits on sepolia mainnet gas for transaction fees on the target chain quick start connect wallet: navigate to app Irion network and connect your wallet deposit assets: select a vault and deposit your liquidity to start earning yield unlock credit: use your vtokens as collateral to borrow usdcx instantly via the credit terminal for technical integration see our developer guide",
+      "cleanContent": "overview developers can integrate irion into their own applications using our suite of smart contract clients and api services this guide covers the common integration patterns for merchants and third-party developers smart contract interaction irion contracts follow the arc-56 standard for application specifications you can generate typed clients in typescript or python using the algokit cli generating a client basic interaction typescript checkout api for non-native integrations you can use our cors-enabled api to facilitate checkouts post api pay initiate initiates a new bnpl checkout session body: response: protocol constants testnet usdc asset id: 758823248 minimum credit score: 100 base interest rate: 5 for more detailed api documentation check our openapi specification coming soon",
       "headings": [
-        "Prerequisites",
-        "Quick Start"
+        "Overview",
+        "Smart Contract Interaction",
+        "Checkout API",
+        "Protocol Constants (Testnet)"
       ],
       "keywords": [
-        "Prerequisites",
-        "Quick Start",
+        "Overview",
+        "Smart Contract Interaction",
+        "Checkout API",
+        "Protocol Constants (Testnet)",
+        "ARC-56",
+        "AlgoKit CLI",
+        "CORS-enabled API",
+        "Body:",
+        "Response:",
+        "USDC Asset ID",
+        "Minimum Credit Score",
+        "Base Interest Rate",
+        "bash\nalgokit generate client BNPLCredit.arc56.json --output src/contracts/BNPLCreditClient.ts",
+        "### 2. Basic Interaction (TypeScript)",
+        "typescript\nimport { BNPLCreditClient } from './contracts/BNPLCreditClient';\nimport { AlgorandClient } from '@algorandfoundation/algokit-utils';\n\nconst algorand = AlgorandClient.fromClients({ algod, indexer });\nconst client = new BNPLCreditClient({ \n  algorand, \n  defaultSender: \"SENDER_ADDRESS\" \n});\n\n// Example: Check borrow limit\nconst limit = await client.getBorrowLimit({ user: \"USER_ADDRESS\" });\nconsole.log(\"Credit Limit:\", limit.return.toString());",
+        "## Checkout API\n\nFor non-native integrations, you can use our **CORS-enabled API** to facilitate checkouts.\n\n### POST",
+        "Initiates a new BNPL checkout session.\n\n**Body:**",
+        "json\n{\n  \"merchant_id\": \"YOUR_MERCHANT_ID\",\n  \"amount\": 100000000,\n  \"currency\": \"USDC\",\n  \"redirect_url\": \"https://yourstore.com/success\"\n}",
+        "**Response:**",
+        "json\n{\n  \"checkout_id\": \"...\",\n  \"payment_url\": \"https://irion-core.vercel.app/pay/...\"\n}",
+        "## Protocol Constants (Testnet)\n\n* **USDC Asset ID**:"
+      ]
+    }
+  },
+  {
+    "slug": "/getting-started",
+    "title": "Getting Started",
+    "description": "How to start using Irion BNPL on Algorand.",
+    "content": "Welcome to Irion! This guide will help you get set up with our decentralized BNPL framework on the Algorand blockchain.\n\n## Quick Start for Shoppers\n\n1. **Connect Wallet:** Navigate to [Irion Core](https://irion-core.vercel.app) and connect your Pera/Defly wallet.\n2. **Opt-in & Faucet:** Visit the `/faucet` page to opt-in to `iUSDC` and receive your initial test tokens.\n3. **Check Credit:** Your starting credit line is determined by your on-chain history. View your limit on the **Credit Dashboard**.\n4. **Shop:** Visit the [Shopping App](https://irion-shopping.vercel.app) and choose \"Pay with Irion\" at checkout.\n\n## Quick Start for Lenders\n\n1. **Provide Liquidity:** Deposit `iUSDC` into the **Lending Pool** to start earning yield from protocol interest.\n2. **Manager LP Tokens:** Track your `LPC` balance and redemption value in the **Pools** section.\n\n## Quick Start for Merchants\n\n1. **Onboard:** Register your store via the [Merchant Portal](https://irion-merchant.vercel.app).\n2. **Accept Payments:** Integrate our [Checkout API](/docs/apps/checkout) to offer BNPL to your customers.\n3. **Settlement:** Monitor real-time settlements as shoppers complete their checkouts.\n\n***\n\nFor technical installation, see our [Monorepo Setup Guide](/docs/getting-started/installation).\n",
+    "_searchMeta": {
+      "cleanContent": "welcome to irion this guide will help you get set up with our decentralized bnpl framework on the algorand blockchain quick start for shoppers connect wallet: navigate to irion core and connect your pera defly wallet opt-in faucet: visit the faucet page to opt-in to iusdc and receive your initial test tokens check credit: your starting credit line is determined by your on-chain history view your limit on the credit dashboard shop: visit the shopping app and choose pay with irion at checkout quick start for lenders provide liquidity: deposit iusdc into the lending pool to start earning yield from protocol interest manager lp tokens: track your lpc balance and redemption value in the pools section quick start for merchants onboard: register your store via the merchant portal accept payments: integrate our checkout api to offer bnpl to your customers settlement: monitor real-time settlements as shoppers complete their checkouts for technical installation see our monorepo setup guide",
+      "headings": [
+        "Quick Start for Shoppers",
+        "Quick Start for Lenders",
+        "Quick Start for Merchants"
+      ],
+      "keywords": [
+        "Quick Start for Shoppers",
+        "Quick Start for Lenders",
+        "Quick Start for Merchants",
         "Connect Wallet:",
-        "Deposit Assets:",
-        "Unlock Credit:"
+        "Opt-in & Faucet:",
+        "Check Credit:",
+        "Credit Dashboard",
+        "Shop:",
+        "Provide Liquidity:",
+        "Lending Pool",
+        "Manager LP Tokens:",
+        "Pools",
+        "Onboard:",
+        "Accept Payments:",
+        "Settlement:",
+        "/faucet",
+        "iUSDC",
+        "LPC"
       ]
     }
   },
   {
     "slug": "/getting-started/installation",
-    "title": "Installation",
-    "description": "Setting up the Irion SDK.",
-    "content": "## SDK Installation\n\nInstall the Irion Pay SDK via npm:\n\n```bash\nnpm install @Irion-pay/sdk\n```\n\n## Setup\n\n```javascript\nimport { IrionClient } from \"@Irion-pay/sdk\";\r\n\r\nconst client = new IrionClient({\r\n  network: \"mainnet\",\r\n  apiKey: \"YOUR_API_KEY\"\r\n});\n```\n",
+    "title": "Getting Started",
+    "description": "Setting up your development environment for Irion BNPL.",
+    "content": "## Prerequisites\n\nBefore interacting with Irion, ensure you have the following:\n\n* **Algorand Wallet**: Pera Wallet or Defly connected to **Testnet**.\n* **Node.js**: Version 20 or higher.\n* **USDC Opt-in**: Your wallet must be opted-in to Asset ID `758823248`.\n\n## Local Development (Monorepo)\n\nThe Irion framework is organized as a monorepo. To run the full stack locally:\n\n### 1. Clone the Repository\n\n```bash\ngit clone https://github.com/nickthelegend/irion-core.git\ncd irion-core\n```\n\n### 2. Environment Configuration\n\nCopy the `.env.example` files in the core, shopping, and merchant apps:\n\n```bash\ncp .env.example .env.local\n```\n\n### 3. Install Dependencies\n\n```bash\nnpm install\n```\n\n### 4. Launch the Suite\n\nWe recommend running the apps in separate terminals:\n\n```bash\n# Terminal 1: User Dashboard\ncd irion-core && npm run dev\n\n# Terminal 2: Shopping App\ncd irion-shopping-app && npm run dev\n\n# Terminal 3: Merchant App\ncd irion-merchant-app && npm run dev\n```\n\n## Obtaining Test Tokens\n\nIf you are on Testnet, you can use our built-in **Faucet** to receive some Mock USDC (`iUSDC`) and ALGOs for gas:\n\n1. Connect your wallet to [Irion Core](http://localhost:3000).\n2. Navigate to the **Faucet** section.\n3. Opt-in to the `iUSDC` asset.\n4. Request tokens.\n\n***\n\n> \\[!TIP]\n> Use the [Loro Explorer](https://loro.dev) to track your on-chain transactions and credit score updates in real-time.\n",
     "_searchMeta": {
-      "cleanContent": "sdk installation install the Irion pay sdk via npm: setup",
+      "cleanContent": "prerequisites before interacting with irion ensure you have the following: algorand wallet: pera wallet or defly connected to testnet node js: version 20 or higher usdc opt-in: your wallet must be opted-in to asset id 758823248 local development monorepo the irion framework is organized as a monorepo to run the full stack locally: clone the repository environment configuration copy the env example files in the core shopping and merchant apps: install dependencies launch the suite we recommend running the apps in separate terminals: obtaining test tokens if you are on testnet you can use our built-in faucet to receive some mock usdc iusdc and algos for gas: connect your wallet to irion core navigate to the faucet section opt-in to the iusdc asset request tokens tip use the loro explorer to track your on-chain transactions and credit score updates in real-time",
       "headings": [
-        "SDK Installation",
-        "Setup"
+        "Prerequisites",
+        "Local Development (Monorepo)",
+        "Obtaining Test Tokens"
       ],
       "keywords": [
-        "SDK Installation",
-        "Setup",
-        "bash\nnpm install @Irion-pay/sdk",
-        "## Setup",
-        "javascript\nimport { IrionClient } from \"@Irion-pay/sdk\";\r\n\r\nconst client = new IrionClient({\r\n  network: \"mainnet\",\r\n  apiKey: \"YOUR_API_KEY\"\r\n});"
+        "Prerequisites",
+        "Local Development (Monorepo)",
+        "Obtaining Test Tokens",
+        "Algorand Wallet",
+        "Testnet",
+        "Node.js",
+        "USDC Opt-in",
+        "Faucet",
+        "758823248",
+        "bash\ngit clone https://github.com/nickthelegend/irion-core.git\ncd irion-core",
+        "### 2. Environment Configuration\n\nCopy the",
+        "files in the core, shopping, and merchant apps:",
+        "bash\ncp .env.example .env.local",
+        "### 3. Install Dependencies",
+        "bash\nnpm install",
+        "### 4. Launch the Suite\n\nWe recommend running the apps in separate terminals:",
+        "bash\n# Terminal 1: User Dashboard\ncd irion-core && npm run dev\n\n# Terminal 2: Shopping App\ncd irion-shopping-app && npm run dev\n\n# Terminal 3: Merchant App\ncd irion-merchant-app && npm run dev",
+        "## Obtaining Test Tokens\n\nIf you are on Testnet, you can use our built-in **Faucet** to receive some Mock USDC (",
+        ") and ALGOs for gas:\n\n1. Connect your wallet to [Irion Core](http://localhost:3000).\n2. Navigate to the **Faucet** section.\n3. Opt-in to the"
       ]
     }
   },
   {
     "slug": "/",
     "title": "Welcome to Irion Pay",
-    "description": "Yield vaults and credit rails on Ethereum.",
-    "content": "## What is Irion Pay?\n\nIrion Pay is an institutional-grade fintech layer built on the Ethereum blockchain. We bridge the gap between yield optimization and credit accessibility, providing a seamless, non-custodial experience for multichain asset holders.\n\nAt its heart, Irion is a **yield-serviced credit protocol**. This means that when you deposit assets into our vaults, the productivity of that capital can be used to automatically repay credit lines, creating a \"buy now, pay later\" experience powered by your own wealth.\n\n### The Three Layers of Irion\n\n1. **Layer 1: Yield Vaults** - Auto-compounding strategy vaults for stablecoins and blue-chip assets.\n2. **Layer 2: vToken Collateral** - Use your vault receipt tokens (vTokens) as collateral for instant credit lines.\n3. **Layer 3: BNPL Credit Rails** - A unique yield-serviced repayment model where the productivity of your assets pays off your debt automatically.\n\n## The Irion Value Proposition\n\n### 1. Capital Efficiency\n\nMost DeFi protocols require you to choose between earning yield or using your assets as collateral. Irion allows you to do both simultaneously. Your collateral continues to earn yield while it secures your credit line.\n\n### 2. Privacy by Design (FHEVM)\n\nUsing Zama's Fully Homomorphic Encryption, Irion offers encrypted lending positions. Your total debt, collateral ratios, and credit scores can be kept private from public observation while still being verifiable on-chain for protocol safety.\n\n### 3. Yield-Serviced Repayment\n\nImagine a credit card where you never have to \"pay\" the bill manually. By routing your vault yield towards your debt interest and principal, Irion creates a self-repaying debt model.\n\n***\n\n### Getting Started\n\n* **For Shoppers:** Discover products and pay with Irion in the [Shopping App](/docs/apps/shopping-app).\n* **For Merchants:** Set up your store and accept yield-backed payments via the [Merchant App](/docs/apps/merchant-app).\n* **For Developers:** Integrate the Irion protocol or checkout component via the [Developer Guide](/docs/developers).\n\nExplore our documentation to learn more about how Irion works and how to integrate it into your platform.\n",
+    "description": "The institutional-grade BNPL protocol on Algorand.",
+    "content": "## What is Irion Pay?\n\nIrion Pay is a decentralized \"Buy Now, Pay Later\" (BNPL) protocol built on the **Algorand** blockchain. We bridge the gap between DeFi liquidity and real-world commerce by providing a seamless, credit-serviced checkout experience.\n\nAt its core, Irion is a **yield-backed credit framework**. Liquidity providers supply stablecoins (USDC) to earn yield, while shoppers utilize that liquidity to purchase goods from merchants, repaying their loans over time with dynamic interest rates based on their on-chain credit scores.\n\n### The Core Pillars of Irion\n\n1. **Dynamic Credit Scoring** - Our `CreditScore` contract tracks user behavior on-chain to determine credit eligibility and limits without traditional KYC.\n2. **Liquidity Provision** - The `LendingPool` allows users to provide USDC liquidity, receiving `Irion LP` tokens in return and earning competitive APR.\n3. **Merchant Settlement** - Through `MerchantEscrow`, sellers receive guaranteed payment instantly upon a successful Irion checkout, while the protocol manages the shopper's debt.\n4. **Yield-Powered Ecosystem** - The interest paid by borrowers and the utilization of the pool create a sustainable yield environment for all participants.\n\n## The Irion Architecture\n\nIrion is designed as a modular monorepo, consisting of audited smart contracts, a core user dashboard, and dedicated merchant/shopper applications.\n\n### 1. Smart Contracts (AVM)\n\nBuilt using Python/PuyaTS, our contracts leverage Algorand's high performance and low fees to provide instant settlement.\n\n* **CreditScore**: The brain of the system, managing borrower reputations.\n* **LendingPool**: The heart of the system, managing liquidity and LP rewards.\n* **BNPLCredit**: The engine of the system, handling loan lifecycle and repayments.\n\n### 2. User & Merchant Interface\n\n* **Irion Core**: The central hub for users to manage their credit lines, view debt, and perform repayments.\n* **Shopping App**: A demonstration of how Irion integrates into e-commerce checkouts.\n* **Merchant App**: Tools for businesses to track sales and settlement status.\n\n## Why Algorand?\n\nIrion leverages Algorand's **Finality in Seconds** and **Atomic Transfers** to ensure that checkouts are as fast as traditional credit cards but with the transparency and security of blockchain.\n\n***\n\n### Getting Started\n\n* **For Shoppers:** Learn how to use your credit line in the [Shopping Guide](/docs/apps/shopping-app).\n* **For Merchants:** Integrate Irion into your storefront using our [Integration Guide](/docs/developers).\n* **For Lenders:** Provide liquidity to the [Lending Pool](/docs/protocol/lending-pool).\n\nExplore the sidebar to dive deep into the technical specifications of the Irion protocol.\n",
     "_searchMeta": {
-      "cleanContent": "what is Irion pay Irion pay is an institutional-grade fintech layer built on the ethereum blockchain we bridge the gap between yield optimization and credit accessibility providing a seamless non-custodial experience for multichain asset holders at its heart Irion is a yield-serviced credit protocol this means that when you deposit assets into our vaults the productivity of that capital can be used to automatically repay credit lines creating a buy now pay later experience powered by your own wealth the three layers of Irion layer 1: yield vaults - auto-compounding strategy vaults for stablecoins and blue-chip assets layer 2: vtoken collateral - use your vault receipt tokens vtokens as collateral for instant credit lines layer 3: bnpl credit rails - a unique yield-serviced repayment model where the productivity of your assets pays off your debt automatically the Irion value proposition capital efficiency most defi protocols require you to choose between earning yield or using your assets as collateral Irion allows you to do both simultaneously your collateral continues to earn yield while it secures your credit line privacy by design fhevm using zama s fully homomorphic encryption Irion offers encrypted lending positions your total debt collateral ratios and credit scores can be kept private from public observation while still being verifiable on-chain for protocol safety yield-serviced repayment imagine a credit card where you never have to pay the bill manually by routing your vault yield towards your debt interest and principal Irion creates a self-repaying debt model getting started for shoppers: discover products and pay with Irion in the shopping app for merchants: set up your store and accept yield-backed payments via the merchant app for developers: integrate the Irion protocol or checkout component via the developer guide explore our documentation to learn more about how Irion works and how to integrate it into your platform",
+      "cleanContent": "what is irion pay irion pay is a decentralized buy now pay later bnpl protocol built on the algorand blockchain we bridge the gap between defi liquidity and real-world commerce by providing a seamless credit-serviced checkout experience at its core irion is a yield-backed credit framework liquidity providers supply stablecoins usdc to earn yield while shoppers utilize that liquidity to purchase goods from merchants repaying their loans over time with dynamic interest rates based on their on-chain credit scores the core pillars of irion dynamic credit scoring - our creditscore contract tracks user behavior on-chain to determine credit eligibility and limits without traditional kyc liquidity provision - the lendingpool allows users to provide usdc liquidity receiving irion lp tokens in return and earning competitive apr merchant settlement - through merchantescrow sellers receive guaranteed payment instantly upon a successful irion checkout while the protocol manages the shopper s debt yield-powered ecosystem - the interest paid by borrowers and the utilization of the pool create a sustainable yield environment for all participants the irion architecture irion is designed as a modular monorepo consisting of audited smart contracts a core user dashboard and dedicated merchant shopper applications smart contracts avm built using python puyats our contracts leverage algorand s high performance and low fees to provide instant settlement creditscore: the brain of the system managing borrower reputations lendingpool: the heart of the system managing liquidity and lp rewards bnplcredit: the engine of the system handling loan lifecycle and repayments user merchant interface irion core: the central hub for users to manage their credit lines view debt and perform repayments shopping app: a demonstration of how irion integrates into e-commerce checkouts merchant app: tools for businesses to track sales and settlement status why algorand irion leverages algorand s finality in seconds and atomic transfers to ensure that checkouts are as fast as traditional credit cards but with the transparency and security of blockchain getting started for shoppers: learn how to use your credit line in the shopping guide for merchants: integrate irion into your storefront using our integration guide for lenders: provide liquidity to the lending pool explore the sidebar to dive deep into the technical specifications of the irion protocol",
       "headings": [
         "What is Irion Pay?",
-        "The Irion Value Proposition"
+        "The Irion Architecture",
+        "Why Algorand?"
       ],
       "keywords": [
         "What is Irion Pay?",
-        "The Irion Value Proposition",
-        "yield-serviced credit protocol",
-        "Layer 1: Yield Vaults",
-        "Layer 2: vToken Collateral",
-        "Layer 3: BNPL Credit Rails",
+        "The Irion Architecture",
+        "Why Algorand?",
+        "Algorand",
+        "yield-backed credit framework",
+        "Dynamic Credit Scoring",
+        "Liquidity Provision",
+        "Merchant Settlement",
+        "Yield-Powered Ecosystem",
+        "CreditScore",
+        "LendingPool",
+        "BNPLCredit",
+        "Irion Core",
+        "Shopping App",
+        "Merchant App",
+        "Finality in Seconds",
+        "Atomic Transfers",
         "For Shoppers:",
         "For Merchants:",
-        "For Developers:"
+        "For Lenders:",
+        "Irion LP",
+        "MerchantEscrow"
       ]
     }
   },
   {
-    "slug": "/protocol/fhevm",
-    "title": "FHEVM Privacy Integration",
-    "description": "Real Fully Homomorphic Encryption (FHE) for confidential DeFi.",
-    "content": "## What is FHEVM?\n\nIrion Pay implements a complete, production-ready Zama FHEVM integration. This provides truly confidential lending and borrowing by performing computations on encrypted data.\n\n### Features\n\n* **Actual Encryption**: Amounts and balances are encrypted using FHE (`euint64`).\n* **Privacy Guarantees**: On-chain data is fully confidential; only authorized users (via EIP-712) can decrypt.\n* **Secure Computation**: All operations like addition, subtraction, and comparison happen on encrypted data.\n* **Zama Infrastructure**: Uses real KMS (Key Management System) and Relayer for encryption and decryption.\n\n### Encryption Flow\n\n1. **Frontend**: User creates an encrypted input using the FHEVM SDK.\n2. **ZK-Proof**: A zero-knowledge proof is generated to verify the encryption.\n3. **On-Chain**: The contract receives the encrypted handle and proof.\n4. **Validation**: `FHE.fromExternal()` validates the proof and converts to an encrypted type.\n5. **Computation**: Logic (e.g., balance updates) works on encrypted handles.\n\n### Decryption Flow\n\n#### Private Decryption\n\nA user can view their balance by generating a keypair and an EIP-712 signature in the frontend. The Zama Relayer decrypts the value and returns it securely to the user.\n\n#### Public Decryption\n\nFor operations requiring transparency (e.g., public liquidation), the contract calls `FHE.makePubliclyDecryptable()`. Anyone can then request decryption with proof verification.\n\n## Implementation Details\n\nThe implementation includes hooks and a dedicated FHEVM client library for easy integration:\n\n* `lib/fhevm-client.ts`: Low-level encryption/decryption routines.\n* `hooks/use-fhe-private-lending-real.ts`: High-level React hooks for lending operations.\n",
+    "slug": "/protocol/bnpl-loans",
+    "title": "BNPL Loans",
+    "description": "Detailed explanation of the Irion loan lifecycle and mechanics.",
+    "content": "## Introduction\n\nAt the core of the Irion experience is the **BNPL (Buy Now, Pay Later)** credit model. Unlike traditional DeFi loans that require collateral management by the user, Irion BNPL is designed to be a discrete, transaction-focused financing tool.\n\n## The Loan Lifecycle\n\n### 1. Initiation (Checkout)\n\nWhen a shopper selects \"Pay with Irion\", the `BNPLCredit` contract:\n\n* Validates the shopper's `CreditScore`.\n* Checks if the purchase amount is within the `available_credit` limit.\n* Calculates the initial interest and repayment schedule.\n* Triggers the `MerchantEscrow` to pay the seller.\n\n### 2. Active State\n\nOnce approved, the loan enters the **Active** state.\n\n* **Interest Accrual**: Interest is calculated based on the shopper's tier and the loan duration.\n* **Repayment Schedule**: While Irion supports flexible repayments, users are encouraged to follow the suggested installments (e.g., bi-weekly).\n\n### 3. Repayment\n\nRepayments are made in USDC:\n\n* Users can make partial or full repayments via the **Irion Core** dashboard.\n* The `BNPLCredit` contract distributes the principal back to the `LendingPool` and the interest to pool participants.\n\n### 4. Closure\n\nA loan is **Closed** when the full principal and interest are paid.\n\n* Closing a loan triggers a positive reputation event in the `CreditScore` contract.\n\n## APR and Interest\n\nIrion uses a risk-adjusted APR model:\n\n| Variable | Description |\n| :--- | :--- |\n| **Base Rate** | Set by the `LendingPool` based on utilization. |\n| **Risk Premium** | Added based on the borrower's `CreditScore` tier. |\n| **Protocol Fee** | A small percentage (e.g. 0.5%) for protocol maintenance. |\n\n## Defaults and Liquidations\n\nIf a loan remains unpaid past its `due_date`:\n\n* The account is flagged as **Overdue**.\n* The `CreditScore` begins to degrade exponentially.\n* If the `grace_period` (usually 30 days) expires, the account is marked as **Defaulted**.\n\n***\n\n> \\[!CAUTION]\n> A default on the Irion protocol is permanently recorded on the Algorand blockchain and will result in a global blacklisting across all Irion-enabled merchants.\n",
     "_searchMeta": {
-      "cleanContent": "what is fhevm Irion pay implements a complete production-ready zama fhevm integration this provides truly confidential lending and borrowing by performing computations on encrypted data features actual encryption: amounts and balances are encrypted using fhe euint64 privacy guarantees: on-chain data is fully confidential only authorized users via eip-712 can decrypt secure computation: all operations like addition subtraction and comparison happen on encrypted data zama infrastructure: uses real kms key management system and relayer for encryption and decryption encryption flow frontend: user creates an encrypted input using the fhevm sdk zk-proof: a zero-knowledge proof is generated to verify the encryption on-chain: the contract receives the encrypted handle and proof validation: fhe fromexternal validates the proof and converts to an encrypted type computation: logic e g balance updates works on encrypted handles decryption flow private decryption a user can view their balance by generating a keypair and an eip-712 signature in the frontend the zama relayer decrypts the value and returns it securely to the user public decryption for operations requiring transparency e g public liquidation the contract calls fhe makepubliclydecryptable anyone can then request decryption with proof verification implementation details the implementation includes hooks and a dedicated fhevm client library for easy integration: lib fhevm-client ts: low-level encryption decryption routines hooks use-fhe-private-lending-real ts: high-level react hooks for lending operations",
+      "cleanContent": "introduction at the core of the irion experience is the bnpl buy now pay later credit model unlike traditional defi loans that require collateral management by the user irion bnpl is designed to be a discrete transaction-focused financing tool the loan lifecycle initiation checkout when a shopper selects pay with irion the bnplcredit contract: validates the shopper s creditscore checks if the purchase amount is within the available_credit limit calculates the initial interest and repayment schedule triggers the merchantescrow to pay the seller active state once approved the loan enters the active state interest accrual: interest is calculated based on the shopper s tier and the loan duration repayment schedule: while irion supports flexible repayments users are encouraged to follow the suggested installments e g bi-weekly repayment repayments are made in usdc: users can make partial or full repayments via the irion core dashboard the bnplcredit contract distributes the principal back to the lendingpool and the interest to pool participants closure a loan is closed when the full principal and interest are paid closing a loan triggers a positive reputation event in the creditscore contract apr and interest irion uses a risk-adjusted apr model: variable description:--- :---base rate set by the lendingpool based on utilization risk premium added based on the borrower s creditscore tier protocol fee a small percentage e g 0 5 for protocol maintenance defaults and liquidations if a loan remains unpaid past its due_date: the account is flagged as overdue the creditscore begins to degrade exponentially if the grace_period usually 30 days expires the account is marked as defaulted caution a default on the irion protocol is permanently recorded on the algorand blockchain and will result in a global blacklisting across all irion-enabled merchants",
       "headings": [
-        "What is FHEVM?",
-        "Implementation Details"
+        "Introduction",
+        "The Loan Lifecycle",
+        "APR and Interest",
+        "Defaults and Liquidations"
       ],
       "keywords": [
-        "What is FHEVM?",
-        "Implementation Details",
-        "Actual Encryption",
-        "Privacy Guarantees",
-        "Secure Computation",
-        "Zama Infrastructure",
-        "Frontend",
-        "ZK-Proof",
-        "On-Chain",
-        "Validation",
-        "Computation",
-        "euint64",
-        "FHE.fromExternal()",
-        "FHE.makePubliclyDecryptable()",
-        "lib/fhevm-client.ts",
-        "hooks/use-fhe-private-lending-real.ts"
+        "Introduction",
+        "The Loan Lifecycle",
+        "APR and Interest",
+        "Defaults and Liquidations",
+        "BNPL (Buy Now, Pay Later)",
+        "Active",
+        "Interest Accrual",
+        "Repayment Schedule",
+        "Irion Core",
+        "Closed",
+        "Base Rate",
+        "Risk Premium",
+        "Protocol Fee",
+        "Overdue",
+        "Defaulted",
+        "BNPLCredit",
+        "CreditScore",
+        "available_credit",
+        "MerchantEscrow",
+        "LendingPool",
+        "due_date",
+        "grace_period"
+      ]
+    }
+  },
+  {
+    "slug": "/protocol/credit-scoring",
+    "title": "Dynamic Credit Scoring",
+    "description": "Understanding the Irion Credit Engine and on-chain borrower reputation.",
+    "content": "## The Irion Credit Engine\n\nUnlike traditional lending protocols that require 150%+ over-collateralization, Irion Pay enables **under-collateralized** or **credit-based borrowing** for BNPL. This is made possible by our proprietary `CreditScore` smart contract.\n\n### Scoring Factors\n\nYour on-chain reputation in Irion is determined by several key factors:\n\n1. **Repayment History**: Timely repayments on existing BNPL loans significantly boost your score.\n2. **Wallet Age & Activity**: The protocol analyzes your Algorand wallet's history to establish baseline trust.\n3. **Governance Participation**: Users who contribute to the protocol (e.g., through lending or voting) receive score multipliers.\n4. **Transaction Volume**: Frequent usage of the Irion ecosystem increases your total credit line over time.\n\n### Credit Tiers\n\n| Tier | Score Range | Borrow APR | Max Credit Limit |\n| :--- | :--- | :--- | :--- |\n| **Bronze** | 0 - 300 | 18% | 200 USDC |\n| **Silver** | 301 - 600 | 12% | 1,000 USDC |\n| **Gold** | 601 - 850 | 8% | 2,500 USDC |\n| **Platinum** | 851+ | 5% | 10,000 USDC |\n\n### Loan Lifecycle & Impact\n\n* **Loan Initiation**: A small score lock is applied when a loan is opened.\n* **Successful Repayment**: Upon closing a loan, the locked score is released and a bonus is applied based on the loan size and speed of repayment.\n* **Defaults**: Missing payments or reaching the `grace_period` deadline results in significant score penalties, which may restrict future credit access across the entire Irion merchant network.\n\n## Improving Your Score\n\nUsers can monitor and manage their credit status via the **[Credit Dashboard](/docs/core/credit-dashboard)**.\n\n***\n\n> \\[!NOTE]\n> The `CreditScore` is non-transferable and tied to your Algorand account. Keeping your wallet secure is essential for maintaining your financial reputation in the Irion network.\n",
+    "_searchMeta": {
+      "cleanContent": "the irion credit engine unlike traditional lending protocols that require 150 over-collateralization irion pay enables under-collateralized or credit-based borrowing for bnpl this is made possible by our proprietary creditscore smart contract scoring factors your on-chain reputation in irion is determined by several key factors: repayment history: timely repayments on existing bnpl loans significantly boost your score wallet age activity: the protocol analyzes your algorand wallet s history to establish baseline trust governance participation: users who contribute to the protocol e g through lending or voting receive score multipliers transaction volume: frequent usage of the irion ecosystem increases your total credit line over time credit tiers tier score range borrow apr max credit limit:--- :--- :--- :---bronze 0 - 300 18 200 usdcsilver 301 - 600 12 1 000 usdcgold 601 - 850 8 2 500 usdcplatinum 851 5 10 000 usdc loan lifecycle impact loan initiation: a small score lock is applied when a loan is opened successful repayment: upon closing a loan the locked score is released and a bonus is applied based on the loan size and speed of repayment defaults: missing payments or reaching the grace_period deadline results in significant score penalties which may restrict future credit access across the entire irion merchant network improving your score users can monitor and manage their credit status via the credit dashboard note the creditscore is non-transferable and tied to your algorand account keeping your wallet secure is essential for maintaining your financial reputation in the irion network",
+      "headings": [
+        "The Irion Credit Engine",
+        "Improving Your Score"
+      ],
+      "keywords": [
+        "The Irion Credit Engine",
+        "Improving Your Score",
+        "under-collateralized",
+        "credit-based borrowing",
+        "Repayment History",
+        "Wallet Age & Activity",
+        "Governance Participation",
+        "Transaction Volume",
+        "Bronze",
+        "Silver",
+        "Gold",
+        "Platinum",
+        "Loan Initiation",
+        "Successful Repayment",
+        "Defaults",
+        "[Credit Dashboard](/docs/core/credit-dashboard)",
+        "CreditScore",
+        "grace_period"
       ]
     }
   },
   {
     "slug": "/protocol",
     "title": "Protocol Overview",
-    "description": "The core smart contracts and privacy-preserving primitives of Irion Pay.",
-    "content": "## Smart Contracts\n\nThe Irion Pay protocol consists of a set of modular smart contracts for lending, swapping, and privacy.\n\n### Core Contracts\n\n* **PoolManager.sol**: The central entry point for managing all asset pools.\n* **LoanEngine.sol**: Logic for originating and managing debt positions.\n* **ScoreManager.sol**: Calculates and stores user credit scores for lending.\n* **MerchantRouter.sol**: Facilitates payments between shoppers and merchants.\n* **CreditOracle.sol**: Feeds external price data and credit information to the protocol.\n\n### Lending Pools\n\nA set of decentralized lending pools for various assets:\n\n* `LendingPoolUSDC.sol`: Support for stablecoin USDC.\n* `LendingPoolUSDT.sol`: Support for stablecoin USDT.\n* `LendingPoolWETH.sol`: Support for Wrapped Ether.\n* `LendingPoolBNB.sol`: Support for Binance Coin.\n\n### AMM Pools\n\nProvides liquidity for swapping assets:\n\n* `AMMPoolWETH_USDC.sol`\n* `AMMPoolWETH_USDT.sol`\n* `AMMPoolBNB_USDC.sol`\n* `AMMPoolBNB_USDT.sol`\n\n### Privacy Primitives (FHEVM)\n\nEncrypted lending and borrowing based on Zama's Fully Homomorphic Encryption:\n\n* **PrivateCollateralVault.sol**: Encrypted collateral management.\n* **PrivateBorrowManager.sol**: Encrypted debt tracking.\n* **PrivateLendingPool.sol**: Private liquidity supply.\n* **PrivateLiquidationEngine.sol**: Privacy-preserving liquidations.\n",
+    "description": "The core smart contracts and yield-backed primitives of Irion Pay on Algorand.",
+    "content": "## Overview\n\nThe Irion Pay protocol is a suite of decentralized services that manage the entire lifecycle of yield-backed credit on the **Algorand** blockchain. By combining deep liquidity with a sophisticated credit engine, Irion enables e-commerce checkouts that are both trustless and capital efficient.\n\n### Core Components\n\n1. **[Smart Contracts](/docs/protocol/smart-contracts)** - The logic layer defining loan management, collateralization, and interest rates.\n2. **[Lending Pools](/docs/protocol/lending-pools)** - The liquidity layer providing the capital necessary for shopper checkouts.\n3. **[Credit Scoring](/docs/protocol/credit-scoring)** - The reputation layer determining user eligibility and borrowing terms.\n\n***\n\n### Key Primitives\n\n* **Atomic Settlement**: Leveraging Algorand's transaction atomicity to ensure merchants are paid exactly when a loan is approved.\n* **Dynamic APR**: Borrowing rates that adjust based on pool utilization and individual borrower credit scores.\n* **Yield Distribution**: Automatic accrual of protocol revenue to Liquidity Providers (LPC holders).\n* **Governance-Enforced Limits**: Protocol parameters like maximum borrow limits and grace periods are managed on-chain.\n",
     "_searchMeta": {
-      "cleanContent": "smart contracts the Irion pay protocol consists of a set of modular smart contracts for lending swapping and privacy core contracts poolmanager sol: the central entry point for managing all asset pools loanengine sol: logic for originating and managing debt positions scoremanager sol: calculates and stores user credit scores for lending merchantrouter sol: facilitates payments between shoppers and merchants creditoracle sol: feeds external price data and credit information to the protocol lending pools a set of decentralized lending pools for various assets: lendingpoolusdc sol: support for stablecoin usdc lendingpoolusdt sol: support for stablecoin usdt lendingpoolweth sol: support for wrapped ether lendingpoolbnb sol: support for binance coin amm pools provides liquidity for swapping assets: ammpoolweth_usdc sol ammpoolweth_usdt sol ammpoolbnb_usdc sol ammpoolbnb_usdt sol privacy primitives fhevm encrypted lending and borrowing based on zama s fully homomorphic encryption: privatecollateralvault sol: encrypted collateral management privateborrowmanager sol: encrypted debt tracking privatelendingpool sol: private liquidity supply privateliquidationengine sol: privacy-preserving liquidations",
+      "cleanContent": "overview the irion pay protocol is a suite of decentralized services that manage the entire lifecycle of yield-backed credit on the algorand blockchain by combining deep liquidity with a sophisticated credit engine irion enables e-commerce checkouts that are both trustless and capital efficient core components smart contracts - the logic layer defining loan management collateralization and interest rates lending pools - the liquidity layer providing the capital necessary for shopper checkouts credit scoring - the reputation layer determining user eligibility and borrowing terms key primitives atomic settlement: leveraging algorand s transaction atomicity to ensure merchants are paid exactly when a loan is approved dynamic apr: borrowing rates that adjust based on pool utilization and individual borrower credit scores yield distribution: automatic accrual of protocol revenue to liquidity providers lpc holders governance-enforced limits: protocol parameters like maximum borrow limits and grace periods are managed on-chain",
       "headings": [
-        "Smart Contracts"
+        "Overview"
       ],
       "keywords": [
-        "Smart Contracts",
-        "PoolManager.sol",
-        "LoanEngine.sol",
-        "ScoreManager.sol",
-        "MerchantRouter.sol",
-        "CreditOracle.sol",
-        "PrivateCollateralVault.sol",
-        "PrivateBorrowManager.sol",
-        "PrivateLendingPool.sol",
-        "PrivateLiquidationEngine.sol",
-        "LendingPoolUSDC.sol",
-        "LendingPoolUSDT.sol",
-        "LendingPoolWETH.sol",
-        "LendingPoolBNB.sol",
-        "AMMPoolWETH_USDC.sol",
-        "AMMPoolWETH_USDT.sol",
-        "AMMPoolBNB_USDC.sol",
-        "AMMPoolBNB_USDT.sol"
+        "Overview",
+        "Algorand",
+        "[Smart Contracts](/docs/protocol/smart-contracts)",
+        "[Lending Pools](/docs/protocol/lending-pools)",
+        "[Credit Scoring](/docs/protocol/credit-scoring)",
+        "Atomic Settlement",
+        "Dynamic APR",
+        "Yield Distribution",
+        "Governance-Enforced Limits"
+      ]
+    }
+  },
+  {
+    "slug": "/protocol/lending-pools",
+    "title": "Lending Pools",
+    "description": "Deep dive into the Irion Pay liquidity and yield engine on Algorand.",
+    "content": "## Overview\n\nThe Irion Pay **LendingPool** is the foundation of the protocol's liquidity. It operates as a non-custodial vault where depositors provide stablecoins (multi-asset support starting with USDC) to enable BNPL credit lines for shoppers.\n\n### How it Works\n\n1. **Depositing**: Users deposit USDC into the `LendingPool` contract.\n2. **LPC Issuance**: For every deposit, the protocol mints **Irion LP tokens (LPC)** representing the user's share of the pool.\n3. **Loan Utilization**: When a shopper uses Irion BNPL at checkout, liquidity is withdrawn from the pool to pay the merchant.\n4. **Yield Generation**: Borrowers pay interest (APR) on their loans. This interest automatically accrues to the value of the pool, increasing the redemption value of LPC tokens over time.\n\n### Key Metrics\n\n* **Total Value Locked (TVL)**: The total amount of USDC currently held in the pool.\n* **Utilization Rate**: The percentage of the pool currently out as loans. Interest rates scale dynamically with utilization to ensure liquidity availability.\n* **LP APR**: The annualized return for liquidity providers, driven by loan interest and protocol fees.\n\n### Asset Details (Testnet)\n\n| Property | Value |\n| :--- | :--- |\n| **Pool Asset ID** | `758823248` (Mock USDC) |\n| **LP Token ID** | `758823277` (LPC) |\n| **Target Utilization** | 80% |\n\n## Providing Liquidity\n\nLenders can manage their positions via the **Lending Dashboard** in the Irion Core app.\n\n### Risks & Mitigations\n\n* **Default Risk**: Borrowers are heavily incentivized to repay to maintain their `CreditScore`. In case of total default, the protocol's reserve factor helps buffer losses for LPs.\n* **Liquidity Risk**: High utilization may temporarily restrict withdrawals. The interest rate curve is designed to curb borrowing and attract new capital when utilization exceeds 90%.\n\n***\n\n> \\[!TIP]\n> You can earn boosted yield by maintaining a high **Governance Score** (coming soon) or providing liquidity during protocol bootstrap phases.\n",
+    "_searchMeta": {
+      "cleanContent": "overview the irion pay lendingpool is the foundation of the protocol s liquidity it operates as a non-custodial vault where depositors provide stablecoins multi-asset support starting with usdc to enable bnpl credit lines for shoppers how it works depositing: users deposit usdc into the lendingpool contract lpc issuance: for every deposit the protocol mints irion lp tokens lpc representing the user s share of the pool loan utilization: when a shopper uses irion bnpl at checkout liquidity is withdrawn from the pool to pay the merchant yield generation: borrowers pay interest apr on their loans this interest automatically accrues to the value of the pool increasing the redemption value of lpc tokens over time key metrics total value locked tvl : the total amount of usdc currently held in the pool utilization rate: the percentage of the pool currently out as loans interest rates scale dynamically with utilization to ensure liquidity availability lp apr: the annualized return for liquidity providers driven by loan interest and protocol fees asset details testnet property value:--- :---pool asset id 758823248 mock usdc lp token id 758823277 lpc target utilization 80 providing liquidity lenders can manage their positions via the lending dashboard in the irion core app risks mitigations default risk: borrowers are heavily incentivized to repay to maintain their creditscore in case of total default the protocol s reserve factor helps buffer losses for lps liquidity risk: high utilization may temporarily restrict withdrawals the interest rate curve is designed to curb borrowing and attract new capital when utilization exceeds 90 tip you can earn boosted yield by maintaining a high governance score coming soon or providing liquidity during protocol bootstrap phases",
+      "headings": [
+        "Overview",
+        "Providing Liquidity"
+      ],
+      "keywords": [
+        "Overview",
+        "Providing Liquidity",
+        "LendingPool",
+        "Depositing",
+        "LPC Issuance",
+        "Irion LP tokens (LPC)",
+        "Loan Utilization",
+        "Yield Generation",
+        "Total Value Locked (TVL)",
+        "Utilization Rate",
+        "LP APR",
+        "Pool Asset ID",
+        "LP Token ID",
+        "Target Utilization",
+        "Lending Dashboard",
+        "Default Risk",
+        "Liquidity Risk",
+        "> \\[!TIP]\n> You can earn boosted yield by maintaining a high",
+        "758823248",
+        "758823277",
+        "CreditScore"
+      ]
+    }
+  },
+  {
+    "slug": "/protocol/smart-contracts",
+    "title": "Smart Contract Registry",
+    "description": "Official smart contract IDs for the Irion Pay protocol on Algorand Testnet.",
+    "content": "## Overview\n\nAll Irion Pay operations are governed by a set of audited smart contracts deployed on the **Algorand Testnet**. The protocol utilizes Application Call transactions (NoOps) to manage credit scoring, lending, and settlement.\n\n### Core Protocol Contracts\n\n| Contract Name | App ID | Address | Explorer |\r\n| :--- | :--- | :--- | :--- |\r\n| **CreditScore** | `758823250` | `FSD7KCG...` | [Loro](https://loro.dev/app/758823250) |\r\n| **LendingPool** | `758823264` | `FTP2A7R...` | [Loro](https://loro.dev/app/758823264) |\r\n| **BNPLCredit** | `758823294` | `VDXXCRR...` | [Loro](https://loro.dev/app/758823294) |\r\n| **MerchantEscrow** | `758823312` | `6YDUQS7...` | [Loro](https://loro.dev/app/758823312) |\n\n### Registered Assets\n\n| Asset Name | Asset ID | Symbol | Type |\r\n| :--- | :--- | :--- | :--- |\r\n| **Mock USDC** | `758823248` | `USDC` | Payment Token |\r\n| **Irion LP** | `758823277` | `LPC` | Pool Share Token |\n\n### Protocol Addresses\n\n* **Deployer / Admin**: `NICKXD44FJQJZ2O5QLHS4FQSRX6WHHTSZG6HBQK4TJIOMHNVUSML33XITQ`\n* **Official Faucet**: `HV4V3JKLUBMBIZHBAE3JVVYVRIW7W7Q3HE6DQSOJE5TOLG57TLAERWZHL4`\n\n***\n\n> \\[!IMPORTANT]\r\n> To interact with Irion on Testnet, you must first **opt-in** to the Mock USDC (`758823248`) and the Irion LP token (`758823277`). You can use the Faucet to obtain test funds for deployment and development.\n\n### How it Works\n\n1. **CreditScore**: Tracks your repayment history and calculates your dynamic borrow limit.\n2. **LendingPool**: Lenders deposit USDC to receive LPC. Interest from BNPL loans is distributed to LPC holders.\n3. **BNPLCredit**: Handles the logic for split payments (e.g., Pay in 4) and loan closures.\n4. **MerchantEscrow**: Safely holds funds until a purchase is confirmed, then settles directly to the merchant.\n",
+    "_searchMeta": {
+      "cleanContent": "overview all irion pay operations are governed by a set of audited smart contracts deployed on the algorand testnet the protocol utilizes application call transactions noops to manage credit scoring lending and settlement core protocol contracts contract name app id address explorer :--- :--- :--- :--- creditscore 758823250 fsd7kcg loro lendingpool 758823264 ftp2a7r loro bnplcredit 758823294 vdxxcrr loro merchantescrow 758823312 6yduqs7 loro registered assets asset name asset id symbol type :--- :--- :--- :--- mock usdc 758823248 usdc payment token irion lp 758823277 lpc pool share token protocol addresses deployer admin: nickxd44fjqjz2o5qlhs4fqsrx6whhtszg6hbqk4tjiomhnvusml33xitq official faucet: hv4v3jklubmbizhbae3jvvyvriw7w7q3he6dqsoje5tolg57tlaerwzhl4 important to interact with irion on testnet you must first opt-in to the mock usdc 758823248 and the irion lp token 758823277 you can use the faucet to obtain test funds for deployment and development how it works creditscore: tracks your repayment history and calculates your dynamic borrow limit lendingpool: lenders deposit usdc to receive lpc interest from bnpl loans is distributed to lpc holders bnplcredit: handles the logic for split payments e g pay in 4 and loan closures merchantescrow: safely holds funds until a purchase is confirmed then settles directly to the merchant",
+      "headings": [
+        "Overview"
+      ],
+      "keywords": [
+        "Overview",
+        "Algorand Testnet",
+        "CreditScore",
+        "LendingPool",
+        "BNPLCredit",
+        "MerchantEscrow",
+        "Mock USDC",
+        "Irion LP",
+        "Deployer / Admin",
+        "Official Faucet",
+        "> \\[!IMPORTANT]\r\n> To interact with Irion on Testnet, you must first",
+        "to the Mock USDC (`758823248`) and the Irion LP token (`758823277`). You can use the Faucet to obtain test funds for deployment and development.\n\n### How it Works\n\n1.",
+        ": Tracks your repayment history and calculates your dynamic borrow limit.\n2.",
+        ": Lenders deposit USDC to receive LPC. Interest from BNPL loans is distributed to LPC holders.\n3.",
+        ": Handles the logic for split payments (e.g., Pay in 4) and loan closures.\n4.",
+        "758823250",
+        "FSD7KCG...",
+        "758823264",
+        "FTP2A7R...",
+        "758823294",
+        "VDXXCRR...",
+        "758823312",
+        "6YDUQS7...",
+        "758823248",
+        "USDC",
+        "758823277",
+        "LPC",
+        "NICKXD44FJQJZ2O5QLHS4FQSRX6WHHTSZG6HBQK4TJIOMHNVUSML33XITQ",
+        "HV4V3JKLUBMBIZHBAE3JVVYVRIW7W7Q3HE6DQSOJE5TOLG57TLAERWZHL4"
       ]
     }
   }

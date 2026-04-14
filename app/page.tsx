@@ -11,8 +11,8 @@ export default function Home() {
           Irion
         </h1>
         <p className="text-xl text-muted-foreground max-w-[700px] leading-relaxed">
-          The institutional-grade fintech layer for yield and credit.
-          Bridge the gap between yield optimization and instant credit accessibility.
+          The institutional-grade BNPL protocol on Algorand.
+          Bridge the gap between DeFi liquidity and real-world commerce.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -23,7 +23,7 @@ export default function Home() {
             Get Started
           </Link>
           <Link
-            href="https://github.com/Irion"
+            href="https://github.com/nickthelegend/irion-core"
             target="_blank"
             rel="noreferrer"
             className={buttonVariants({
@@ -39,9 +39,9 @@ export default function Home() {
 
       <div className="mt-20 grid grid-cols-1 gap-8 sm:grid-cols-3 max-w-6xl mx-auto px-4">
         {[
-          { title: "Yield Vaults", description: "Auto-compounding strategy vaults for stablecoins and blue-chips." },
-          { title: "Credit Rails", description: "Instant credit lines backed by your vault productivity." },
-          { title: "FHE Privacy", description: "Secured by Zama FHEVM for confidential protocol interactions." }
+          { title: "Lending Pools", description: "Provide USDC liquidity to earn yield from protocol-wide BNPL interest." },
+          { title: "Credit Scoring", description: "Dynamic on-chain reputation system determining user credit limits." },
+          { title: "BNPL Checkout", description: "Atomic settlement solutions for merchants and shoppers on Algorand." }
         ].map((feature, i) => (
           <div key={i} className="flex flex-col items-center p-6 rounded-2xl border bg-card/50 backdrop-blur-xs hover:border-primary/50 transition-colors">
             <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
