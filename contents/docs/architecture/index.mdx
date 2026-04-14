@@ -1,38 +1,75 @@
 ---
 title: Protocol Architecture
-description: Comprehensive overview of the Irion Pay system.
+description: Comprehensive overview of the Irion Pay system on Algorand.
 ---
 
 ## Full Stack Overview
 
-Irion Pay is built with a modular architecture that integrates blockchain privacy, efficient data management, and user-friendly frontends.
+Irion Pay utilizes a decentralized, monorepo architecture that combines high-performance blockchain logic with modern web technologies to provide a consumer-grade BNPL experience.
+
+### Technical Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **Blockchain** | Algorand (AVM) |
+| **Smart Contracts** | Python / PuyaTS |
+| **Frontend** | Next.js 15, Tailwind CSS, Shadcn UI |
+| **Backend/API** | Next.js API Routes (Serverless) |
+| **Database** | MongoDB Atlas |
+| **SDK/Interactions** | AlgoKit Utils, Algosdk |
+
+### System Diagram
 
 ```mermaid
 graph TD
-    User([User]) <--> Frontend[Next.js 15 Frontend]
-    Frontend <--> APILayer[Next.js API Routes]
+    User([User]) <--> CoreApp[Irion Core Dashboard]
+    Shopper([Shopper]) <--> ShoppingApp[E-commerce Store]
+    Merchant([Merchant]) <--> MerchantApp[Merchant Portal]
+    
+    ShoppingApp <--> APILayer[Next.js API Layer]
+    MerchantApp <--> APILayer
+    CoreApp <--> APILayer
+    
     APILayer <--> MongoDB[(MongoDB Atlas)]
-    APILayer <--> Blockchain[Blockchain Layer]
-    Blockchain <--> FHEVM[FHEVM Privacy Layer]
-    Blockchain <--> SmartContracts[Lending & AMM Contracts]
+    APILayer <--> Algorand[Algorand Testnet/LocalNet]
+    
+    subgraph Smart Contracts
+        Algorand <--> CreditScore[CreditScore Contract]
+        Algorand <--> LendingPool[LendingPool Contract]
+        Algorand <--> BNPL[BNPLCredit Contract]
+        Algorand <--> Escrow[MerchantEscrow Contract]
+    end
 ```
 
-### Components
+### Core Architecture Components
 
-1.  **Frontend Layer**: Next.js 15 (React 19) applications for shoppers, merchants, and the core protocol.
-2.  **API Layer**: Serverless functions handling data orchestration and proof verification.
-3.  **Database Layer**: MongoDB Atlas for tracking user positions, protocol stats, and merchant configurations.
-4.  **Blockchain Layer**: Ethereum-compatible network (Sepolia/Local) hosting the core protocol.
-5.  **Privacy Layer**: Zama's FHEVM for encrypted lending and borrowing operations.
+#### 1. Smart Contracts (The Engine)
+The Algorand Virtual Machine (AVM) hosts the core logic. Transactions are processed in seconds with minimal fees, enabling the real-time checkout experience essential for BNPL.
 
-### Data Flow
+#### 2. Next.js API Layer (The Orchestrator)
+The API layer acts as a bridge between the blockchain and the user-facing apps. It manages:
+- **Transaction Preparation**: Building complex atomic groups for checkouts and repayments.
+- **Data Indexing**: Syncing on-chain state to MongoDB for fast, searchable access.
+- **Merchant Verification**: Authenticating cross-site checkout requests via CORS-enabled routes.
 
-#### AMM Swap Flow
-1.  **Frontend**: User enters amount, calls `getAmountOut()`.
-2.  **Blockchain**: User approves tokens and executes `swap()`.
-3.  **UI**: Updates with new balances after transaction confirmation.
+#### 3. MongoDB Layer (The Memory)
+While the blockchain is the source of truth for assets and debt, MongoDB stores auxiliary data like:
+- Merchant profiles and product catalogs.
+- High-frequency transaction history for the dashboard.
+- Active user sessions and interaction logs.
 
-#### Lending Pool Flow
-1.  **Frontend**: User deposits collateral.
-2.  **Smart Contract**: Transfers assets and mints LP tokens.
-3.  **API Route**: Updates MongoDB with the new user position.
+---
+
+## Data Flows
+
+### The BNPL Checkout Flow
+1. **Shopper**: Selects "Pay with Irion" on the Shopping App.
+2. **API**: Checks the shopper's `CreditScore` and available limit on-chain.
+3. **Escrow**: If approved, funds are moved from the `LendingPool` to `MerchantEscrow`.
+4. **Settlement**: The Merchant receives USDC immediately, and a Loan entry is created for the Shopper.
+
+### The Repayment Flow
+1. **User**: Initiates repayment via Irion Core.
+2. **Contract**: `BNPLCredit` calculates the principal + interest due.
+3. **Distribution**: Funds are transferred back to the `LendingPool` and the loan is closed.
+4. **Credit Boost**: `CreditScore` is updated automatically upon successful closure.

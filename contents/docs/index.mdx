@@ -1,37 +1,46 @@
 ---
 title: Welcome to Irion Pay
-description: Yield vaults and credit rails on Ethereum.
+description: The institutional-grade BNPL protocol on Algorand.
 ---
 
 ## What is Irion Pay?
 
-Irion Pay is an institutional-grade fintech layer built on the Ethereum blockchain. We bridge the gap between yield optimization and credit accessibility, providing a seamless, non-custodial experience for multichain asset holders.
+Irion Pay is a decentralized "Buy Now, Pay Later" (BNPL) protocol built on the **Algorand** blockchain. We bridge the gap between DeFi liquidity and real-world commerce by providing a seamless, credit-serviced checkout experience.
 
-At its heart, Irion is a **yield-serviced credit protocol**. This means that when you deposit assets into our vaults, the productivity of that capital can be used to automatically repay credit lines, creating a "buy now, pay later" experience powered by your own wealth.
+At its core, Irion is a **yield-backed credit framework**. Liquidity providers supply stablecoins (USDC) to earn yield, while shoppers utilize that liquidity to purchase goods from merchants, repaying their loans over time with dynamic interest rates based on their on-chain credit scores.
 
-### The Three Layers of Irion
+### The Core Pillars of Irion
 
-1.  **Layer 1: Yield Vaults** - Auto-compounding strategy vaults for stablecoins and blue-chip assets.
-2.  **Layer 2: vToken Collateral** - Use your vault receipt tokens (vTokens) as collateral for instant credit lines.
-3.  **Layer 3: BNPL Credit Rails** - A unique yield-serviced repayment model where the productivity of your assets pays off your debt automatically.
+1.  **Dynamic Credit Scoring** - Our `CreditScore` contract tracks user behavior on-chain to determine credit eligibility and limits without traditional KYC.
+2.  **Liquidity Provision** - The `LendingPool` allows users to provide USDC liquidity, receiving `Irion LP` tokens in return and earning competitive APR.
+3.  **Merchant Settlement** - Through `MerchantEscrow`, sellers receive guaranteed payment instantly upon a successful Irion checkout, while the protocol manages the shopper's debt.
+4.  **Yield-Powered Ecosystem** - The interest paid by borrowers and the utilization of the pool create a sustainable yield environment for all participants.
 
-## The Irion Value Proposition
+## The Irion Architecture
 
-### 1. Capital Efficiency
-Most DeFi protocols require you to choose between earning yield or using your assets as collateral. Irion allows you to do both simultaneously. Your collateral continues to earn yield while it secures your credit line.
+Irion is designed as a modular monorepo, consisting of audited smart contracts, a core user dashboard, and dedicated merchant/shopper applications.
 
-### 2. Privacy by Design (FHEVM)
-Using Zama's Fully Homomorphic Encryption, Irion offers encrypted lending positions. Your total debt, collateral ratios, and credit scores can be kept private from public observation while still being verifiable on-chain for protocol safety.
+### 1. Smart Contracts (AVM)
+Built using Python/PuyaTS, our contracts leverage Algorand's high performance and low fees to provide instant settlement.
+- **CreditScore**: The brain of the system, managing borrower reputations.
+- **LendingPool**: The heart of the system, managing liquidity and LP rewards.
+- **BNPLCredit**: The engine of the system, handling loan lifecycle and repayments.
 
-### 3. Yield-Serviced Repayment
-Imagine a credit card where you never have to "pay" the bill manually. By routing your vault yield towards your debt interest and principal, Irion creates a self-repaying debt model.
+### 2. User & Merchant Interface
+- **Irion Core**: The central hub for users to manage their credit lines, view debt, and perform repayments.
+- **Shopping App**: A demonstration of how Irion integrates into e-commerce checkouts.
+- **Merchant App**: Tools for businesses to track sales and settlement status.
+
+## Why Algorand?
+
+Irion leverages Algorand's **Finality in Seconds** and **Atomic Transfers** to ensure that checkouts are as fast as traditional credit cards but with the transparency and security of blockchain.
 
 ---
 
 ### Getting Started
 
-- **For Shoppers:** Discover products and pay with Irion in the [Shopping App](/docs/apps/shopping-app).
-- **For Merchants:** Set up your store and accept yield-backed payments via the [Merchant App](/docs/apps/merchant-app).
-- **For Developers:** Integrate the Irion protocol or checkout component via the [Developer Guide](/docs/developers).
+- **For Shoppers:** Learn how to use your credit line in the [Shopping Guide](/docs/apps/shopping-app).
+- **For Merchants:** Integrate Irion into your storefront using our [Integration Guide](/docs/developers).
+- **For Lenders:** Provide liquidity to the [Lending Pool](/docs/protocol/lending-pool).
 
-Explore our documentation to learn more about how Irion works and how to integrate it into your platform.
+Explore the sidebar to dive deep into the technical specifications of the Irion protocol.

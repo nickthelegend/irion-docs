@@ -18,12 +18,16 @@ export const Documents: Paths[] = [
         href: "/smart-contracts",
       },
       {
-        title: "FHEVM Privacy",
-        href: "/fhevm",
+        title: "Lending Pools",
+        href: "/lending-pools",
       },
       {
-        title: "AMM Pools & Yield",
-        href: "/amm-pools",
+        title: "Credit Scoring",
+        href: "/credit-scoring",
+      },
+      {
+        title: "BNPL Loans",
+        href: "/bnpl-loans",
       },
     ],
   },

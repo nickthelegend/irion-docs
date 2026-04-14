@@ -1,0 +1,68 @@
+---
+title: Developer Guide
+description: Technical integration guide for Irion Pay.
+---
+
+## Overview
+
+Developers can integrate Irion into their own applications using our suite of smart contract clients and API services. This guide covers the common integration patterns for merchants and third-party developers.
+
+## Smart Contract Interaction
+
+Irion contracts follow the **ARC-56** standard for application specifications. You can generate typed clients in TypeScript or Python using the **AlgoKit CLI**.
+
+### 1. Generating a Client
+```bash
+algokit generate client BNPLCredit.arc56.json --output src/contracts/BNPLCreditClient.ts
+```
+
+### 2. Basic Interaction (TypeScript)
+```typescript
+import { BNPLCreditClient } from './contracts/BNPLCreditClient';
+import { AlgorandClient } from '@algorandfoundation/algokit-utils';
+
+const algorand = AlgorandClient.fromClients({ algod, indexer });
+const client = new BNPLCreditClient({ 
+  algorand, 
+  defaultSender: "SENDER_ADDRESS" 
+});
+
+// Example: Check borrow limit
+const limit = await client.getBorrowLimit({ user: "USER_ADDRESS" });
+console.log("Credit Limit:", limit.return.toString());
+```
+
+## Checkout API
+
+For non-native integrations, you can use our **CORS-enabled API** to facilitate checkouts.
+
+### POST `/api/pay/initiate`
+Initiates a new BNPL checkout session.
+
+**Body:**
+```json
+{
+  "merchant_id": "YOUR_MERCHANT_ID",
+  "amount": 100000000,
+  "currency": "USDC",
+  "redirect_url": "https://yourstore.com/success"
+}
+```
+
+**Response:**
+```json
+{
+  "checkout_id": "...",
+  "payment_url": "https://irion-core.vercel.app/pay/..."
+}
+```
+
+## Protocol Constants (Testnet)
+
+- **USDC Asset ID**: `758823248`
+- **Minimum Credit Score**: 100
+- **Base Interest Rate**: 5%
+
+---
+
+For more detailed API documentation, check our [OpenAPI Specification](/docs/api-reference) (coming soon).
