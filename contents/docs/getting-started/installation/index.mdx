@@ -1,0 +1,23 @@
+---
+title: Installation
+description: Setting up the Irion SDK.
+---
+
+## SDK Installation
+
+Install the Irion Pay SDK via npm:
+
+```bash
+npm install @Irion-pay/sdk
+```
+
+## Setup
+
+```javascript
+import { IrionClient } from "@Irion-pay/sdk";
+
+const client = new IrionClient({
+  network: "mainnet",
+  apiKey: "YOUR_API_KEY"
+});
+```
